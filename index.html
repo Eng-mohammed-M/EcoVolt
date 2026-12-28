@@ -165,7 +165,7 @@
 
           <!-- Parts Selector -->
           <div class="surface-2 bg-slate-950 border border-slate-800 rounded-2xl p-3 space-y-3">
-            <div class="text-xs font-bold text-emerald-400">القطع المستخدمة في الصيانة (يمكن إضافة أكثر من قطعة)</div>
+            <div class="text-xs font-bold text-emerald-400">القطع المستخدمة في الصيانة (تُحسب التكلفة تلقائياً على سعر الشراء - FIFO)</div>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
               <div class="md:col-span-6">
                 <label class="block text-[10px] text-slate-400 mb-1">اختر القطعة من المخزن</label>
@@ -182,7 +182,7 @@
             <div class="overflow-x-auto">
               <table class="w-full text-xs text-right">
                 <thead class="border-b border-slate-800 text-slate-400">
-                  <tr><th class="py-2">القطعة</th><th class="py-2">العدد</th><th class="py-2">سعر الوحدة</th><th class="py-2">الإجمالي</th><th class="py-2">حذف</th></tr>
+                  <tr><th class="py-2">القطعة</th><th class="py-2">العدد</th><th class="py-2">سعر الشراء</th><th class="py-2">التكلفة</th><th class="py-2">حذف</th></tr>
                 </thead>
                 <tbody id="m-draft-parts"></tbody>
               </table>
@@ -192,7 +192,7 @@
           <!-- Payment Row -->
           <div class="grid grid-cols-1 md:grid-cols-6 gap-3 items-end">
             <div><label class="block text-[10px] text-slate-400 mb-1">قيمة الفاتورة الإجمالية (₪) *</label><input id="m-invoice-total" type="number" step="0.01" required oninput="recalcMaintPayment()" class="surface-2 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-bold outline-none" /></div>
-            <div><label class="block text-[10px] text-slate-400 mb-1">تكلفة الصيانة الإجمالية (₪)</label><input id="m-cost" type="number" step="0.01" oninput="recalcMaintPayment()" class="surface-2 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-bold outline-none" /></div>
+            <div><label class="block text-[10px] text-slate-400 mb-1">تكلفة الصيانة الإجمالية (سعر الشراء ₪)</label><input id="m-cost" type="number" step="0.01" oninput="recalcMaintPayment()" class="surface-2 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-bold outline-none" /></div>
             <div><label class="block text-[10px] text-slate-400 mb-1">المبلغ المدفوع (₪)</label><input id="m-paid" type="number" step="0.01" oninput="recalcMaintPayment()" placeholder="فارغ = دفع كامل" class="surface-2 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 outline-none" /></div>
             <div class="surface-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2"><div class="text-[10px] text-slate-400">المتبقي على الزبون (₪)</div><div id="m-rem-display" class="text-rose-400 font-extrabold">0.00</div></div>
             <div class="surface-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2"><div class="text-[10px] text-slate-400">صافي الربح (الفاتورة - التكلفة)</div><div id="m-profit-display" class="text-emerald-400 font-extrabold">0.00</div></div>
@@ -205,7 +205,7 @@
             <thead class="border-b border-slate-800 text-slate-400">
               <tr>
                 <th class="py-2.5 px-2">م</th><th class="py-2.5 px-2">الزبون</th><th class="py-2.5 px-2">الجوال</th><th class="py-2.5 px-2">فني التركيب</th>
-                <th class="py-2.5 px-2">الجهاز</th><th class="py-2.5 px-2">العطل</th><th class="py-2.5 px-2">ملاحظات</th><th class="py-2.5 px-2">الاستلام</th><th class="py-2.5 px-2">التسليم</th><th class="py-2.5 px-2">الحالة</th>
+                <th class="py-2.5 px-2">الجهاز</th><th class="py-2.5 px-2">العطل</th><th class="py-2.5 px-2">القطع المستخدمة</th><th class="py-2.5 px-2">ملاحظات</th><th class="py-2.5 px-2">الاستلام</th><th class="py-2.5 px-2">التسليم</th><th class="py-2.5 px-2">الحالة</th>
                 <th class="py-2.5 px-2">الإجمالي</th><th class="py-2.5 px-2">المدفوع</th><th class="py-2.5 px-2">المتبقي</th><th class="py-2.5 px-2">الربح</th><th class="py-2.5 px-2">إجراء</th>
               </tr>
             </thead>
@@ -283,7 +283,7 @@
                 <tr>
                   <th class="py-2.5 px-2">م</th><th class="py-2.5 px-2">الكود</th><th class="py-2.5 px-2">الاسم</th><th class="py-2.5 px-2">القسم</th>
                   <th class="py-2.5 px-2">الكلية</th><th class="py-2.5 px-2">المستهلكة</th><th class="py-2.5 px-2">الحالية</th>
-                  <th class="py-2.5 px-2">شراء</th><th class="py-2.5 px-2">بيع</th><th class="py-2.5 px-2">تفاصيل النوع</th><th class="py-2.5 px-2">إجراء</th>
+                  <th class="py-2.5 px-2">شراء (FIFO)</th><th class="py-2.5 px-2">بيع</th><th class="py-2.5 px-2">تفاصيل النوع</th><th class="py-2.5 px-2">إجراء</th>
                 </tr>
               </thead>
               <tbody id="inv-tbody" class="divide-y divide-slate-800/60"></tbody>
@@ -346,8 +346,9 @@
           </div>
           <div class="surface-2 bg-slate-950 border border-slate-800 rounded-2xl p-3 space-y-3">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
-              <div class="md:col-span-6"><label class="block text-[10px] text-slate-400 mb-1">اختر الصنف</label><select id="p-product" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none"></select></div>
-              <div class="md:col-span-3"><label class="block text-[10px] text-slate-400 mb-1">الكمية</label><input id="p-qty" type="number" min="0.01" step="0.01" value="1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none" /></div>
+              <div class="md:col-span-5"><label class="block text-[10px] text-slate-400 mb-1">اختر الصنف</label><select id="p-product" onchange="onPurProductChange()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none"></select></div>
+              <div class="md:col-span-2"><label class="block text-[10px] text-slate-400 mb-1">الكمية</label><input id="p-qty" type="number" min="0.01" step="0.01" value="1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none" /></div>
+              <div class="md:col-span-2"><label class="block text-[10px] text-slate-400 mb-1">سعر الشراء الجديد (₪)</label><input id="p-unit-price" type="number" min="0" step="0.01" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none" /></div>
               <div class="md:col-span-3"><button type="button" onclick="addPurItem()" class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-2 px-3 rounded-xl text-sm">+ إضافة للفاتورة</button></div>
             </div>
             <div class="overflow-x-auto">
@@ -422,7 +423,14 @@
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-xs text-right whitespace-nowrap">
-              <thead class="border-b border-slate-800 text-slate-400"><tr><th class="py-2 px-2">م</th><th class="py-2 px-2">الاستلام</th><th class="py-2 px-2">التسليم</th><th class="py-2 px-2">الزبون</th><th class="py-2 px-2">فني التركيب</th><th class="py-2 px-2">ملاحظات</th><th class="py-2 px-2">الإجمالي</th><th class="py-2 px-2">المدفوع</th><th class="py-2 px-2">المتبقي</th></tr></thead>
+              <thead class="border-b border-slate-800 text-slate-400">
+                <tr>
+                  <th class="py-2 px-2">م</th><th class="py-2 px-2">الزبون</th><th class="py-2 px-2">الجوال</th><th class="py-2 px-2">فني التركيب</th>
+                  <th class="py-2 px-2">الجهاز</th><th class="py-2 px-2">العطل</th><th class="py-2 px-2">القطع المستخدمة</th><th class="py-2 px-2">ملاحظات</th>
+                  <th class="py-2 px-2">الاستلام</th><th class="py-2 px-2">التسليم</th><th class="py-2 px-2">الحالة</th>
+                  <th class="py-2 px-2">الإجمالي</th><th class="py-2 px-2">المدفوع</th><th class="py-2 px-2">المتبقي</th><th class="py-2 px-2">الربح</th>
+                </tr>
+              </thead>
               <tbody id="stmt-maint-tbody" class="divide-y divide-slate-800/60"></tbody>
             </table>
           </div>
@@ -523,6 +531,25 @@
     </div>
   </div>
 
+  <!-- Confirm Modal (replaces browser confirm() which can be blocked in previews) -->
+  <div id="confirm-modal" class="no-print hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeConfirmModal(false)">
+    <div class="surface bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl shadow-2xl p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="font-extrabold text-base">تأكيد الحذف</h3>
+          <p id="confirm-message" class="text-xs text-slate-400 mt-0.5">هل أنت متأكد من تنفيذ هذا الإجراء؟</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeConfirmModal(false)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">إلغاء</button>
+        <button type="button" id="confirm-ok-btn" onclick="closeConfirmModal(true)" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">تأكيد الحذف</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Datalists -->
   <datalist id="customers-list"></datalist>
   <datalist id="suppliers-list"></datalist>
@@ -535,8 +562,8 @@
     let state = {
       theme: 'dark',
       products: [
-        { id: 'p1', code: 'MOS-120', name: 'موسفيت 120N08', section: 'maintenance', type: 'unit', qty: 20, minQty: 5, buyPrice: 3, sellPrice: 8 },
-        { id: 'p2', code: 'W-2.5', name: 'سلك نحاس 2.5 ملم', section: 'sales', type: 'wire', rolls: 2, rollLen: 100, rollPrice: 220, qty: 200, minQty: 30, buyPrice: 2.2, sellPrice: 3.5 }
+        { id: 'p1', code: 'MOS-120', name: 'موسفيت 120N08', section: 'maintenance', type: 'unit', qty: 20, minQty: 5, buyPrice: 3, sellPrice: 8, batches: [{ qty: 20, price: 3, date: todayStr }] },
+        { id: 'p2', code: 'W-2.5', name: 'سلك نحاس 2.5 ملم', section: 'sales', type: 'wire', rolls: 2, rollLen: 100, rollPrice: 220, qty: 200, minQty: 30, buyPrice: 2.2, sellPrice: 3.5, batches: [{ qty: 200, price: 2.2, date: todayStr }] }
       ],
       maintenance: [],
       sales: [],
@@ -548,6 +575,108 @@
     let draftMaintItems = [];
     let draftSaleItems = [];
     let draftPurItems = [];
+    let pendingConfirmResolver = null;
+
+    function askConfirm(message, title = 'تأكيد الحذف') {
+      return new Promise(resolve => {
+        pendingConfirmResolver = resolve;
+        const modal = document.getElementById('confirm-modal');
+        if (!modal) {
+          resolve(true);
+          return;
+        }
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        modal.classList.remove('hidden');
+        lucide.createIcons();
+      });
+    }
+
+    function closeConfirmModal(accepted) {
+      const modal = document.getElementById('confirm-modal');
+      if (modal) modal.classList.add('hidden');
+      const resolve = pendingConfirmResolver;
+      pendingConfirmResolver = null;
+      if (typeof resolve === 'function') resolve(Boolean(accepted));
+    }
+
+    // FIFO Batch Helpers
+    function ensureBatches(p) {
+      if (!p) return;
+      if (!Array.isArray(p.batches)) {
+        p.batches = Number(p.qty || 0) > 0
+          ? [{ qty: Number(p.qty || 0), price: Number(p.buyPrice || 0), date: todayStr }]
+          : [];
+      }
+    }
+
+    function syncProductFromBatches(p) {
+      ensureBatches(p);
+      p.batches = p.batches.filter(b => Number(b.qty || 0) > 0.0001);
+      p.qty = Number(p.batches.reduce((sum, b) => sum + Number(b.qty || 0), 0).toFixed(4));
+      if (p.batches.length > 0) {
+        p.buyPrice = Number(p.batches[0].price || 0);
+      }
+      if (p.type === 'wire') {
+        const len = Number(p.rollLen || 100) || 100;
+        p.rolls = Number((p.qty / len).toFixed(2));
+      } else if (p.type === 'carton' || p.type === 'pack') {
+        const per = Number(p.bundlePer || 1) || 1;
+        p.bundleCount = Number((p.qty / per).toFixed(2));
+      }
+    }
+
+    function consumeFifo(p, qtyToTake) {
+      ensureBatches(p);
+      let rem = Number(qtyToTake || 0);
+      let totalCost = 0;
+      const usedBatches = [];
+      for (let i = 0; i < p.batches.length && rem > 0.0001; i++) {
+        const b = p.batches[i];
+        const bQty = Number(b.qty || 0);
+        if (bQty <= 0) continue;
+        const take = Math.min(bQty, rem);
+        b.qty = Number((bQty - take).toFixed(4));
+        rem = Number((rem - take).toFixed(4));
+        const bPrice = Number(b.price ?? p.buyPrice ?? 0);
+        totalCost += take * bPrice;
+        usedBatches.push({ qty: take, price: bPrice, date: b.date || todayStr });
+      }
+      if (rem > 0.0001) {
+        const fallbackPrice = Number(p.buyPrice || 0);
+        totalCost += rem * fallbackPrice;
+        usedBatches.push({ qty: rem, price: fallbackPrice, date: todayStr });
+      }
+      syncProductFromBatches(p);
+      const avgBuyPrice = Number(qtyToTake || 0) > 0 ? totalCost / Number(qtyToTake) : Number(p.buyPrice || 0);
+      return { avgBuyPrice, totalCost, usedBatches };
+    }
+
+    function restoreFifo(p, item) {
+      ensureBatches(p);
+      if (Array.isArray(item.usedBatches) && item.usedBatches.length) {
+        for (let i = item.usedBatches.length - 1; i >= 0; i--) {
+          const ub = item.usedBatches[i];
+          const existing = p.batches.find(b => b.date === (ub.date || todayStr) && Number(b.price) === Number(ub.price) && !b.purchaseId);
+          if (existing) {
+            existing.qty = Number((Number(existing.qty || 0) + Number(ub.qty || 0)).toFixed(4));
+          } else {
+            p.batches.unshift({ qty: Number(ub.qty || 0), price: Number(ub.price ?? p.buyPrice ?? 0), date: ub.date || todayStr });
+          }
+        }
+      } else {
+        p.batches.unshift({ qty: Number(item.qty || 0), price: Number(item.buyPrice ?? p.buyPrice ?? 0), date: todayStr });
+      }
+      syncProductFromBatches(p);
+    }
+
+    function onPurProductChange() {
+      const pid = document.getElementById('p-product')?.value;
+      const priceEl = document.getElementById('p-unit-price');
+      if (!priceEl) return;
+      const p = state.products.find(x => x.id === pid);
+      priceEl.value = p ? Number(p.buyPrice || 0).toFixed(2) : '';
+    }
 
     function saveState() {
       try {
@@ -563,6 +692,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) state = { ...state, ...JSON.parse(raw) };
       } catch (e) {}
+      state.products.forEach(p => ensureBatches(p));
       setTheme(state.theme || 'dark', false);
       document.getElementById('m-receive-date').value = todayStr;
       document.getElementById('s-date').value = todayStr;
@@ -574,6 +704,7 @@
       updateLowStockBadge();
       refreshDatalists();
       populateProductSelects();
+      onPurProductChange();
     }
 
     function toggleSidebar(forceState) {
@@ -632,7 +763,7 @@
       if (name === 'maintenance') renderMaintenance();
       if (name === 'inventory') renderInventory();
       if (name === 'sales') renderSales();
-      if (name === 'purchases') renderPurchases();
+      if (name === 'purchases') { renderPurchases(); onPurProductChange(); }
       if (name === 'statements') renderStatements();
       lucide.createIcons();
     }
@@ -809,7 +940,8 @@
         sellPrice = Number(document.getElementById('inv-sell').value || 0);
       }
 
-      const obj = { id: editId || 'p' + Date.now(), code, name, section, type, qty, minQty, buyPrice, sellPrice, rolls, rollLen, rollPrice, bundleCount, bundlePer };
+      const batches = qty > 0 ? [{ qty, price: buyPrice, date: todayStr }] : [];
+      const obj = { id: editId || 'p' + Date.now(), code, name, section, type, qty, minQty, buyPrice, sellPrice, rolls, rollLen, rollPrice, bundleCount, bundlePer, batches };
       if (editId) {
         const idx = state.products.findIndex(x => x.id === editId);
         if (idx > -1) state.products[idx] = obj;
@@ -853,10 +985,13 @@
     }
 
     function deleteProduct(id) {
-      if (!confirm('حذف الصنف؟')) return;
-      state.products = state.products.filter(x => x.id !== id);
-      saveState();
-      renderInventory();
+      askConfirm('هل أنت متأكد من حذف هذا الصنف من المخزن؟', 'حذف الصنف').then(ok => {
+        if (!ok) return;
+        state.products = state.products.filter(x => x.id !== id);
+        saveState();
+        renderInventory();
+        showToast('تم حذف الصنف بنجاح.', false);
+      });
     }
 
     function renderInventory() {
@@ -868,9 +1003,13 @@
         return true;
       });
       document.getElementById('inv-tbody').innerHTML = list.map((p, idx) => {
+        ensureBatches(p);
         const used = getConsumedQty(p.id);
         const totalQty = Number(p.qty || 0) + used;
         const isLow = Number(p.qty || 0) <= Number(p.minQty ?? 5);
+        const batchBadge = p.batches.length > 1
+          ? ` <span class="text-[10px] text-amber-400">(${p.batches.length} دفعات)</span>`
+          : '';
         const typeInfo = p.type === 'wire'
           ? `${p.rolls || 0} لفة × ${p.rollLen || 0}م`
           : p.type === 'carton'
@@ -886,7 +1025,7 @@
           <td class="py-2 px-2">${totalQty.toFixed(2)}</td>
           <td class="py-2 px-2 text-amber-400">${used.toFixed(2)}</td>
           <td class="py-2 px-2 font-bold ${isLow ? 'text-rose-400' : 'text-emerald-400'}">${Number(p.qty || 0).toFixed(2)}</td>
-          <td class="py-2 px-2">${Number(p.buyPrice || 0).toFixed(2)}</td>
+          <td class="py-2 px-2">${Number(p.buyPrice || 0).toFixed(2)}${batchBadge}</td>
           <td class="py-2 px-2">${Number(p.sellPrice || 0).toFixed(2)}</td>
           <td class="py-2 px-2">${typeInfo}</td>
           <td class="py-2 px-2 flex items-center gap-1">
@@ -919,20 +1058,24 @@
         return;
       }
 
-      draftMaintItems.push({ productId: p.id, productName: p.name, qty, price: Number(p.sellPrice || 0), buyPrice: Number(p.buyPrice || 0) });
+      const buyPrice = Number(p.buyPrice || 0);
+      draftMaintItems.push({ productId: p.id, productName: p.name, qty, price: buyPrice, buyPrice });
       renderDraftMaintParts();
     }
 
     function renderDraftMaintParts() {
       document.getElementById('m-draft-parts').innerHTML = draftMaintItems.length
-        ? draftMaintItems.map((it, i) => `<tr><td class="py-1.5">${it.productName}</td><td class="py-1.5">${it.qty}</td><td class="py-1.5">${it.price.toFixed(2)}</td><td class="py-1.5">${(it.qty * it.price).toFixed(2)}</td><td class="py-1.5"><button type="button" onclick="draftMaintItems.splice(${i},1);renderDraftMaintParts()" class="text-rose-400">حذف</button></td></tr>`).join('')
+        ? draftMaintItems.map((it, i) => {
+            const unitCost = Number(it.buyPrice ?? it.price ?? 0);
+            return `<tr><td class="py-1.5">${it.productName}</td><td class="py-1.5">${it.qty}</td><td class="py-1.5">${unitCost.toFixed(2)}</td><td class="py-1.5">${(it.qty * unitCost).toFixed(2)}</td><td class="py-1.5"><button type="button" onclick="draftMaintItems.splice(${i},1);renderDraftMaintParts()" class="text-rose-400">حذف</button></td></tr>`;
+          }).join('')
         : '<tr><td colspan="5" class="py-2 text-center text-slate-500">لم يتم إضافة قطع غيار بعد</td></tr>';
-      const partsSum = draftMaintItems.reduce((a, b) => a + b.qty * b.price, 0);
+      const partsBuySum = draftMaintItems.reduce((a, b) => a + Number(b.qty || 0) * Number(b.buyPrice ?? b.price ?? 0), 0);
       const costEl = document.getElementById('m-cost');
       const invTotalEl = document.getElementById('m-invoice-total');
       if (!document.getElementById('m-edit-id').value) {
-        costEl.value = partsSum.toFixed(2);
-        if (!invTotalEl.value || Number(invTotalEl.value) === 0) invTotalEl.value = partsSum.toFixed(2);
+        costEl.value = partsBuySum.toFixed(2);
+        if (!invTotalEl.value || Number(invTotalEl.value) === 0) invTotalEl.value = partsBuySum.toFixed(2);
       }
       recalcMaintPayment();
     }
@@ -968,9 +1111,17 @@
 
       if (editId) {
         const old = state.maintenance.find(x => x.id === editId);
-        (old?.items || []).forEach(it => { const p = state.products.find(x => x.id === it.productId); if (p) p.qty = Number(p.qty || 0) + Number(it.qty || 0); });
+        (old?.items || []).forEach(it => { const p = state.products.find(x => x.id === it.productId); if (p) restoreFifo(p, it); });
       }
-      draftMaintItems.forEach(it => { const p = state.products.find(x => x.id === it.productId); if (p) p.qty = Math.max(0, Number(p.qty || 0) - Number(it.qty || 0)); });
+      draftMaintItems.forEach(it => {
+        const p = state.products.find(x => x.id === it.productId);
+        if (p) {
+          const res = consumeFifo(p, it.qty);
+          it.buyPrice = Number(res.avgBuyPrice.toFixed(4));
+          it.price = it.buyPrice;
+          it.usedBatches = res.usedBatches;
+        }
+      });
 
       const obj = {
         id: editId || 'm' + Date.now(),
@@ -1022,12 +1173,15 @@
     }
 
     function deleteMaintenance(id) {
-      if (!confirm('حذف التذكرة؟')) return;
-      const m = state.maintenance.find(x => x.id === id);
-      (m?.items || []).forEach(it => { const p = state.products.find(x => x.id === it.productId); if (p) p.qty = Number(p.qty || 0) + Number(it.qty || 0); });
-      state.maintenance = state.maintenance.filter(x => x.id !== id);
-      saveState();
-      renderMaintenance();
+      askConfirm('هل أنت متأكد من حذف تذكرة الصيانة وإرجاع القطع إلى المخزن؟', 'حذف التذكرة').then(ok => {
+        if (!ok) return;
+        const m = state.maintenance.find(x => x.id === id);
+        (m?.items || []).forEach(it => { const p = state.products.find(x => x.id === it.productId); if (p) restoreFifo(p, it); });
+        state.maintenance = state.maintenance.filter(x => x.id !== id);
+        saveState();
+        renderMaintenance();
+        showToast('تم حذف التذكرة وإرجاع القطع بنجاح.', false);
+      });
     }
 
     function formatDisplayDate(d) {
@@ -1172,8 +1326,8 @@
             <td class="py-2.5 px-3">${ordered}</td>
             <td class="py-2.5 px-3">${received}</td>
             <td class="py-2.5 px-3 font-bold ${shortage > 0 ? 'text-rose-600' : 'text-slate-500'}">${shortage}</td>
-            <td class="py-2.5 px-3">${Number(it.price || 0).toFixed(0)} ₪</td>
-            <td class="py-2.5 px-3 font-bold">${(ordered * Number(it.price || 0)).toFixed(0)} ₪</td>
+            <td class="py-2.5 px-3">${Number(it.price || 0).toFixed(2)} ₪</td>
+            <td class="py-2.5 px-3 font-bold">${(ordered * Number(it.price || 0)).toFixed(2)} ₪</td>
           </tr>`;
         }).join('') : `<tr><td colspan="6" class="py-4 text-center text-slate-400">لا توجد أصناف مسجلة</td></tr>`;
       } else {
@@ -1206,9 +1360,14 @@
       document.getElementById('maint-tbody').innerHTML = sorted.map((m, i) => {
         const rem = Math.max(0, Number(m.totalCost || 0) - Number(m.paid || 0));
         const profit = Number(m.totalCost || 0) - Number(m.maintCost ?? m.totalCost ?? 0);
+        const partsSummary = (m.items && m.items.length)
+          ? m.items.map(it => `${it.productName} (${it.qty})`).join('، ')
+          : '-';
         return `<tr>
           <td class="py-2 px-2">${i + 1}</td><td class="py-2 px-2 font-bold">${m.customer}</td><td class="py-2 px-2">${m.phone || '-'}</td>
-          <td class="py-2 px-2">${m.installer || '-'}</td><td class="py-2 px-2">${m.device}</td><td class="py-2 px-2">${m.issue}</td><td class="py-2 px-2">${m.notes || '-'}</td>
+          <td class="py-2 px-2">${m.installer || '-'}</td><td class="py-2 px-2">${m.device}</td><td class="py-2 px-2">${m.issue}</td>
+          <td class="py-2 px-2 text-sky-300">${partsSummary}</td>
+          <td class="py-2 px-2">${m.notes || '-'}</td>
           <td class="py-2 px-2">${m.receiveDate || '-'}</td><td class="py-2 px-2">${m.deliveryDate || '-'}</td><td class="py-2 px-2">${m.status}</td>
           <td class="py-2 px-2">${Number(m.totalCost).toFixed(2)}</td><td class="py-2 px-2 text-emerald-400">${Number(m.paid).toFixed(2)}</td>
           <td class="py-2 px-2 text-rose-400">${rem.toFixed(2)}</td>
@@ -1267,9 +1426,16 @@
       const paid = paidRaw === '' ? total : Number(paidRaw || 0);
       if (editId) {
         const old = state.sales.find(x => x.id === editId);
-        (old?.items || []).forEach(it => { const p = state.products.find(x => x.id === it.productId); if (p) p.qty = Number(p.qty || 0) + Number(it.qty || 0); });
+        (old?.items || []).forEach(it => { const p = state.products.find(x => x.id === it.productId); if (p) restoreFifo(p, it); });
       }
-      draftSaleItems.forEach(it => { const p = state.products.find(x => x.id === it.productId); if (p) p.qty = Math.max(0, Number(p.qty || 0) - Number(it.qty || 0)); });
+      draftSaleItems.forEach(it => {
+        const p = state.products.find(x => x.id === it.productId);
+        if (p) {
+          const res = consumeFifo(p, it.qty);
+          it.buyPrice = Number(res.avgBuyPrice.toFixed(4));
+          it.usedBatches = res.usedBatches;
+        }
+      });
       const obj = { id: editId || 's' + Date.now(), customer: document.getElementById('s-customer').value.trim(), phone: document.getElementById('s-phone').value.trim(), notes: document.getElementById('s-notes').value.trim(), date: document.getElementById('s-date').value || todayStr, items: JSON.parse(JSON.stringify(draftSaleItems)), total, paid };
       if (editId) state.sales[state.sales.findIndex(x => x.id === editId)] = obj;
       else state.sales.unshift(obj);
@@ -1282,10 +1448,15 @@
       draftSaleItems = JSON.parse(JSON.stringify(s.items || [])); renderDraftSaleItems();
     }
     function deleteSale(id) {
-      if (!confirm('حذف الفاتورة؟')) return;
-      const s = state.sales.find(x => x.id === id);
-      (s?.items || []).forEach(it => { const p = state.products.find(x => x.id === it.productId); if (p) p.qty = Number(p.qty || 0) + Number(it.qty || 0); });
-      state.sales = state.sales.filter(x => x.id !== id); saveState(); renderSales();
+      askConfirm('هل أنت متأكد من حذف فاتورة المبيعات وإرجاع الكميات إلى المخزن؟', 'حذف الفاتورة').then(ok => {
+        if (!ok) return;
+        const s = state.sales.find(x => x.id === id);
+        (s?.items || []).forEach(it => { const p = state.products.find(x => x.id === it.productId); if (p) restoreFifo(p, it); });
+        state.sales = state.sales.filter(x => x.id !== id);
+        saveState();
+        renderSales();
+        showToast('تم حذف الفاتورة وإرجاع الكميات بنجاح.', false);
+      });
     }
     function renderSales() {
       const sorted = [...state.sales].sort((a, b) => normalizeDate(a.date).localeCompare(normalizeDate(b.date)));
@@ -1311,12 +1482,14 @@
       const qty = Number(document.getElementById('p-qty').value || 0);
       const p = state.products.find(x => x.id === pid);
       if (!p || qty <= 0) return;
-      draftPurItems.push({ productId: p.id, productName: p.name, qty, receivedQty: qty, price: Number(p.buyPrice || 0) });
+      const unitPriceInput = document.getElementById('p-unit-price')?.value;
+      const price = unitPriceInput !== '' && unitPriceInput !== undefined ? Number(unitPriceInput) : Number(p.buyPrice || 0);
+      draftPurItems.push({ productId: p.id, productName: p.name, qty, receivedQty: qty, price });
       renderDraftPurItems();
     }
     function renderDraftPurItems() {
-      document.getElementById('p-draft-items').innerHTML = draftPurItems.map((it, i) => `<tr><td class="py-1.5">${it.productName}</td><td class="py-1.5">${it.qty}</td><td class="py-1.5">${it.price.toFixed(2)}</td><td class="py-1.5">${(it.qty * it.price).toFixed(2)}</td><td class="py-1.5"><button type="button" onclick="draftPurItems.splice(${i},1);renderDraftPurItems()" class="text-rose-400">حذف</button></td></tr>`).join('');
-      const sum = draftPurItems.reduce((a, b) => a + b.qty * b.price, 0);
+      document.getElementById('p-draft-items').innerHTML = draftPurItems.map((it, i) => `<tr><td class="py-1.5">${it.productName}</td><td class="py-1.5">${it.qty}</td><td class="py-1.5">${Number(it.price).toFixed(2)}</td><td class="py-1.5">${(it.qty * Number(it.price)).toFixed(2)}</td><td class="py-1.5"><button type="button" onclick="draftPurItems.splice(${i},1);renderDraftPurItems()" class="text-rose-400">حذف</button></td></tr>`).join('');
+      const sum = draftPurItems.reduce((a, b) => a + b.qty * Number(b.price), 0);
       if (!document.getElementById('p-edit-id').value) document.getElementById('p-total').value = sum.toFixed(2);
       recalcPurPayment();
     }
@@ -1332,16 +1505,28 @@
       const invoiceTotal = Number(document.getElementById('p-total').value || 0);
       const paidRaw = document.getElementById('p-paid').value;
       const paid = paidRaw === '' ? invoiceTotal : Number(paidRaw || 0);
+      const purId = editId || 'p' + Date.now();
+      const purDate = document.getElementById('p-date').value || todayStr;
       if (editId) {
-        const old = state.purchases.find(x => x.id === editId);
-        (old?.items || []).forEach(it => { const p = state.products.find(x => x.id === it.productId); if (p) p.qty = Math.max(0, Number(p.qty || 0) - Number(it.receivedQty ?? it.qty ?? 0)); });
+        state.products.forEach(p => {
+          ensureBatches(p);
+          p.batches = p.batches.filter(b => b.purchaseId !== editId);
+          syncProductFromBatches(p);
+        });
       }
-      draftPurItems.forEach(it => { const p = state.products.find(x => x.id === it.productId); if (p) p.qty = Number(p.qty || 0) + Number(it.receivedQty ?? it.qty ?? 0); });
-      const obj = { id: editId || 'p' + Date.now(), supplier: document.getElementById('p-supplier').value.trim(), phone: document.getElementById('p-phone').value.trim(), notes: document.getElementById('p-notes').value.trim(), date: document.getElementById('p-date').value || todayStr, items: JSON.parse(JSON.stringify(draftPurItems)), invoiceTotal, paid };
+      draftPurItems.forEach(it => {
+        const p = state.products.find(x => x.id === it.productId);
+        if (p) {
+          ensureBatches(p);
+          p.batches.push({ qty: Number(it.receivedQty ?? it.qty ?? 0), price: Number(it.price || 0), date: purDate, purchaseId: purId });
+          syncProductFromBatches(p);
+        }
+      });
+      const obj = { id: purId, supplier: document.getElementById('p-supplier').value.trim(), phone: document.getElementById('p-phone').value.trim(), notes: document.getElementById('p-notes').value.trim(), date: purDate, items: JSON.parse(JSON.stringify(draftPurItems)), invoiceTotal, paid };
       if (editId) state.purchases[state.purchases.findIndex(x => x.id === editId)] = obj;
       else state.purchases.unshift(obj);
       saveState();
-      document.getElementById('pur-form').reset(); document.getElementById('p-edit-id').value = ''; document.getElementById('p-date').value = todayStr; draftPurItems = []; renderDraftPurItems(); renderPurchases();
+      document.getElementById('pur-form').reset(); document.getElementById('p-edit-id').value = ''; document.getElementById('p-date').value = todayStr; draftPurItems = []; renderDraftPurItems(); renderPurchases(); onPurProductChange();
     });
     function editPurchase(id) {
       const p = state.purchases.find(x => x.id === id); if (!p) return;
@@ -1349,10 +1534,18 @@
       draftPurItems = JSON.parse(JSON.stringify(p.items || [])); renderDraftPurItems();
     }
     function deletePurchase(id) {
-      if (!confirm('حذف التوريد؟')) return;
-      const p = state.purchases.find(x => x.id === id);
-      (p?.items || []).forEach(it => { const pr = state.products.find(x => x.id === it.productId); if (pr) pr.qty = Math.max(0, Number(pr.qty || 0) - Number(it.receivedQty ?? it.qty ?? 0)); });
-      state.purchases = state.purchases.filter(x => x.id !== id); saveState(); renderPurchases();
+      askConfirm('هل أنت متأكد من حذف فاتورة التوريد وخصم دفعتها من المخزن؟', 'حذف التوريد').then(ok => {
+        if (!ok) return;
+        state.products.forEach(pr => {
+          ensureBatches(pr);
+          pr.batches = pr.batches.filter(b => b.purchaseId !== id);
+          syncProductFromBatches(pr);
+        });
+        state.purchases = state.purchases.filter(x => x.id !== id);
+        saveState();
+        renderPurchases();
+        showToast('تم حذف التوريد وتحديث المخزون بنجاح.', false);
+      });
     }
     function renderPurchases() {
       const sorted = [...state.purchases].sort((a, b) => normalizeDate(a.date).localeCompare(normalizeDate(b.date)));
@@ -1431,20 +1624,88 @@
       document.getElementById('stmt-sales-tbody').innerHTML = sales.length
         ? sales.map((s, i) => `<tr><td class="py-1.5 px-2">${i + 1}</td><td class="py-1.5 px-2">${s.date}</td><td class="py-1.5 px-2">${s.customer}</td><td class="py-1.5 px-2">${s.phone || '-'}</td><td class="py-1.5 px-2">${s.notes || '-'}</td><td class="py-1.5 px-2">${Number(s.total).toFixed(2)}</td><td class="py-1.5 px-2">${Number(s.paid).toFixed(2)}</td><td class="py-1.5 px-2">${Math.max(0, s.total - s.paid).toFixed(2)}</td></tr>`).join('')
         : '<tr><td colspan="8" class="py-2 text-center text-slate-500">لا توجد مبيعات في هذه الفترة</td></tr>';
-      const maint = state.maintenance.filter(m => inDateRange(m.receiveDate || m.deliveryDate));
+      const maint = state.maintenance
+        .filter(m => inDateRange(m.receiveDate || m.deliveryDate))
+        .sort((a, b) => normalizeDate(a.receiveDate).localeCompare(normalizeDate(b.receiveDate)));
       document.getElementById('stmt-maint-tbody').innerHTML = maint.length
-        ? maint.map((m, i) => `<tr><td class="py-1.5 px-2">${i + 1}</td><td class="py-1.5 px-2">${m.receiveDate || '-'}</td><td class="py-1.5 px-2">${m.deliveryDate || '-'}</td><td class="py-1.5 px-2">${m.customer}</td><td class="py-1.5 px-2">${m.installer || '-'}</td><td class="py-1.5 px-2">${m.notes || '-'}</td><td class="py-1.5 px-2">${Number(m.totalCost).toFixed(2)}</td><td class="py-1.5 px-2">${Number(m.paid).toFixed(2)}</td><td class="py-1.5 px-2">${Math.max(0, m.totalCost - m.paid).toFixed(2)}</td></tr>`).join('')
-        : '<tr><td colspan="9" class="py-2 text-center text-slate-500">لا توجد صيانة في هذه الفترة</td></tr>';
+        ? maint.map((m, i) => {
+            const rem = Math.max(0, Number(m.totalCost || 0) - Number(m.paid || 0));
+            const profit = Number(m.totalCost || 0) - Number(m.maintCost ?? m.totalCost ?? 0);
+            const partsSummary = (m.items && m.items.length)
+              ? m.items.map(it => `${it.productName} (${it.qty})`).join('، ')
+              : '-';
+            return `<tr>
+              <td class="py-1.5 px-2">${i + 1}</td>
+              <td class="py-1.5 px-2 font-bold">${m.customer}</td>
+              <td class="py-1.5 px-2">${m.phone || '-'}</td>
+              <td class="py-1.5 px-2">${m.installer || '-'}</td>
+              <td class="py-1.5 px-2">${m.device}</td>
+              <td class="py-1.5 px-2">${m.issue}</td>
+              <td class="py-1.5 px-2 text-sky-300">${partsSummary}</td>
+              <td class="py-1.5 px-2">${m.notes || '-'}</td>
+              <td class="py-1.5 px-2">${m.receiveDate || '-'}</td>
+              <td class="py-1.5 px-2">${m.deliveryDate || '-'}</td>
+              <td class="py-1.5 px-2">${m.status}</td>
+              <td class="py-1.5 px-2">${Number(m.totalCost).toFixed(2)}</td>
+              <td class="py-1.5 px-2 text-emerald-400">${Number(m.paid).toFixed(2)}</td>
+              <td class="py-1.5 px-2 text-rose-400">${rem.toFixed(2)}</td>
+              <td class="py-1.5 px-2 font-bold ${profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${profit.toFixed(2)}</td>
+            </tr>`;
+          }).join('')
+        : '<tr><td colspan="15" class="py-2 text-center text-slate-500">لا توجد صيانة في هذه الفترة</td></tr>';
       const purs = state.purchases.filter(p => inDateRange(p.date));
       document.getElementById('stmt-suppliers-tbody').innerHTML = purs.length
         ? purs.map((p, i) => `<tr><td class="py-1.5 px-2">${i + 1}</td><td class="py-1.5 px-2">${p.date}</td><td class="py-1.5 px-2">${p.supplier}</td><td class="py-1.5 px-2">${p.phone || '-'}</td><td class="py-1.5 px-2">${p.notes || '-'}</td><td class="py-1.5 px-2">${Number(p.invoiceTotal).toFixed(2)}</td><td class="py-1.5 px-2">${Number(p.paid).toFixed(2)}</td><td class="py-1.5 px-2">${Math.max(0, p.invoiceTotal - p.paid).toFixed(2)}</td></tr>`).join('')
         : '<tr><td colspan="8" class="py-2 text-center text-slate-500">لا توجد توريدات في هذه الفترة</td></tr>';
     }
     function exportSheet(rows, name) {
-      const ws = XLSX.utils.json_to_sheet(rows);
+      if (!rows.length) {
+        showToast('لا توجد بيانات لتصديرها في هذا الكشف.');
+        return;
+      }
+      const headers = Object.keys(rows[0]);
+      const rangeInfo = document.getElementById('stmt-range-info')?.textContent || 'عرض جميع الفترات';
+      const titleRow = [`EcoVolt - ${name.replace(/_/g, ' ')}`];
+      const metaRow = [`تاريخ التصدير: ${todayStr} | ${rangeInfo}`];
+      const blankRow = [];
+
+      const dataRows = rows.map(r => headers.map(h => r[h]));
+
+      const sumCols = ['الإجمالي', 'المدفوع', 'المتبقي', 'الربح'];
+      const totalRow = headers.map((h, idx) => {
+        if (idx === 0) return 'الإجمالي الكلي';
+        if (sumCols.includes(h)) {
+          const sum = rows.reduce((acc, r) => acc + Number(r[h] || 0), 0);
+          return Number(sum.toFixed(2));
+        }
+        return '';
+      });
+
+      const aoa = [titleRow, metaRow, blankRow, headers, ...dataRows, blankRow, totalRow];
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+
+      ws['!merges'] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: headers.length - 1 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: headers.length - 1 } }
+      ];
+
+      ws['!cols'] = headers.map((h, colIdx) => {
+        let maxLen = String(h).length;
+        dataRows.forEach(r => {
+          const len = String(r[colIdx] ?? '').length;
+          if (len > maxLen) maxLen = len;
+        });
+        const totalLen = String(totalRow[colIdx] ?? '').length;
+        if (totalLen > maxLen) maxLen = totalLen;
+        return { wch: Math.min(45, Math.max(12, maxLen + 4)) };
+      });
+
+      ws['!views'] = [{ RTL: true }];
+
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
-      XLSX.writeFile(wb, `${name}.xlsx`);
+      wb.Workbook = { Views: [{ RTL: true }] };
+      XLSX.utils.book_append_sheet(wb, ws, 'تقرير');
+      XLSX.writeFile(wb, `${name}_${todayStr}.xlsx`);
     }
     function exportPersonExcel() {
       const person = document.getElementById('stmt-person').value || 'شخص';
@@ -1454,7 +1715,33 @@
       exportSheet(state.sales.filter(s => inDateRange(s.date)).map((s, i) => ({ م: i + 1, التاريخ: s.date, العميل: s.customer, الجوال: s.phone, ملاحظات: s.notes || '', الإجمالي: s.total, المدفوع: s.paid, المتبقي: Math.max(0, s.total - s.paid) })), 'كشف_المبيعات');
     }
     function exportMaintExcel() {
-      exportSheet(state.maintenance.filter(m => inDateRange(m.receiveDate || m.deliveryDate)).map((m, i) => ({ م: i + 1, الاستلام: m.receiveDate, التسليم: m.deliveryDate || '', الزبون: m.customer, فني_التركيب: m.installer, ملاحظات: m.notes || '', الإجمالي: m.totalCost, المدفوع: m.paid, المتبقي: Math.max(0, m.totalCost - m.paid) })), 'كشف_الصيانة');
+      const sorted = state.maintenance
+        .filter(m => inDateRange(m.receiveDate || m.deliveryDate))
+        .sort((a, b) => normalizeDate(a.receiveDate).localeCompare(normalizeDate(b.receiveDate)));
+      exportSheet(sorted.map((m, i) => {
+        const rem = Math.max(0, Number(m.totalCost || 0) - Number(m.paid || 0));
+        const profit = Number(m.totalCost || 0) - Number(m.maintCost ?? m.totalCost ?? 0);
+        const partsSummary = (m.items && m.items.length)
+          ? m.items.map(it => `${it.productName} (${it.qty})`).join('، ')
+          : '-';
+        return {
+          م: i + 1,
+          الزبون: m.customer,
+          الجوال: m.phone || '-',
+          'فني التركيب': m.installer || '-',
+          الجهاز: m.device,
+          العطل: m.issue,
+          'القطع المستخدمة': partsSummary,
+          ملاحظات: m.notes || '-',
+          الاستلام: m.receiveDate || '-',
+          التسليم: m.deliveryDate || '-',
+          الحالة: m.status,
+          الإجمالي: Number(m.totalCost || 0),
+          المدفوع: Number(m.paid || 0),
+          المتبقي: rem,
+          الربح: profit
+        };
+      }), 'كشف_الصيانة');
     }
     function exportSuppliersExcel() {
       exportSheet(state.purchases.filter(p => inDateRange(p.date)).map((p, i) => ({ م: i + 1, التاريخ: p.date, المورد: p.supplier, الجوال: p.phone, ملاحظات: p.notes || '', الإجمالي: p.invoiceTotal, المدفوع: p.paid, المتبقي: Math.max(0, p.invoiceTotal - p.paid) })), 'كشف_الموردين');
@@ -1472,7 +1759,11 @@
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        try { state = { ...state, ...JSON.parse(reader.result) }; saveState(); showSection('dashboard'); alert('تمت الاستعادة بنجاح'); }
+        try {
+          state = { ...state, ...JSON.parse(reader.result) };
+          state.products.forEach(p => ensureBatches(p));
+          saveState(); showSection('dashboard'); alert('تمت الاستعادة بنجاح');
+        }
         catch { alert('ملف غير صالح'); }
       };
       reader.readAsText(file);
